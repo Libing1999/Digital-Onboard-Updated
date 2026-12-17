@@ -1,0 +1,1 @@
+if(location.hash.indexOf(`#uaekyc-preload=`)===0){window.parent.postMessage(JSON.stringify({type:`uae-kyc-preload-started`}),`*`)}
