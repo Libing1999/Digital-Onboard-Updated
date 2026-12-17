@@ -1,0 +1,16 @@
+trigger:
+- release/fix-*
+- release/feature-*
+- release/major-*
+
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: scripts
+
+variables:
+ - group: UI-dcob-NonProd
+
+stages:
+  - template: CI_Node_NonProd_stage_template.yaml@templates

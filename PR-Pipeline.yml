@@ -1,0 +1,15 @@
+trigger:
+- trunk
+ 
+resources:
+  repositories:
+    - repository: templates
+      type: git
+      name: scripts
+ 
+variables:
+ - group: UI-dcob-NonProd
+
+stages:
+  - template: cleanUp_stage.yaml@templates
+  - template: PR_Node_template.yml@templates

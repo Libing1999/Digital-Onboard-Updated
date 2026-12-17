@@ -1,0 +1,173 @@
+@import 'tailwindcss';
+ 
+/*
+ * Inter, bundled with the app so it renders on machines that cannot reach
+ * Google Fonts. One variable file covers every weight (100-900); Vite
+ * fingerprints it into dist/assets and it is served from our own server.
+ * Licensed under the SIL Open Font License - see assets/fonts/LICENSE.txt.
+ */
+@font-face {
+  font-family: 'Inter';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('./assets/fonts/InterVariable.woff2') format('woff2');
+}
+ 
+/**
+ * Design tokens. Every value here becomes a Tailwind utility, e.g.
+ * `--color-primary` -> `bg-primary`, `--radius-card` -> `rounded-card`.
+ */
+@theme {
+  /* ---------- Typography ---------- */
+  --font-sans:
+    'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial,
+    sans-serif;
+ 
+  --text-note: 0.6875rem; /* 11px */
+  --text-form: 0.8125rem; /* 13px */
+ 
+  /* ---------- Brand ---------- */
+  --color-brand-navy: #1b3d71;
+  --color-brand-red: #e4002b;
+ 
+  /* ---------- Surfaces ---------- */
+  /* Sky blue behind every page. */
+  --color-canvas: #e6f0f7;
+  --color-surface: #ffffff;
+  --color-surface-muted: #eaf1f9;
+  --color-surface-subtle: #f5f8fc;
+ 
+  /* ---------- Text ---------- */
+  --color-ink: #070707;
+  --color-body: #070707;
+  --color-muted: #4b5563;
+ 
+  /* ---------- Interactive ---------- */
+  /* Continue buttons, and blue text links such as Resend OTP. */
+  --color-primary: #005996;
+  --color-primary-hover: #004d82;
+  --color-primary-active: #00416e;
+  /* Text on a primary button. */
+  --color-on-primary: #f5f9fc;
+  --color-focus: #005996;
+  --color-accent: #005996;
+  /* Back buttons: blue text on a faint 3% tint of the primary blue. */
+  --color-back: #0069b1;
+  --color-back-surface: #00599608;
+ 
+  /* ---------- Lines ---------- */
+  --color-line: #e5e7eb;
+  --color-divider: #c8d7e8;
+ 
+  /* ---------- Forms ---------- */
+  --color-field: #dfe3e8;
+  --color-field-hover: #b9c3cf;
+  /* Placeholder text inside a field. */
+  --color-placeholder: #8f8f8f;
+  /* Helper text under a field. */
+  --color-hint: #808080;
+  --color-chip: #e9eef4;
+  --color-chip-hover: #dde5ef;
+  --color-switch-off: #c4ccd6;
+  --color-upload: #bcd4f2;
+  --color-otp: #c3d7f0;
+ 
+  /* ---------- Progress rail ---------- */
+  --color-step: #2b3138;
+  --color-step-line: #3a4149;
+  --color-step-done: #34a853;
+ 
+  /* ---------- Status ---------- */
+  --color-danger: #c53030;
+  --color-danger-surface: #fdf2f2;
+  --color-danger-line: #f5c6c6;
+  --color-success: #1e7a44;
+  --color-success-surface: #f1faf4;
+  --color-success-line: #bfe6cd;
+ 
+  /* ---------- Radii ---------- */
+  --radius-field: 0.375rem; /* 6px  - buttons, inputs */
+  --radius-panel: 0.75rem; /* 12px - inner panels */
+  --radius-card: 1rem; /* 16px - page card */
+ 
+  /* ---------- Shadows ---------- */
+  --shadow-card: 0 12px 34px rgb(23 43 77 / 0.08);
+  --shadow-btn: 0 1px 2px rgb(17 24 39 / 0.12);
+  --shadow-btn-hover: 0 6px 16px rgb(0 89 150 / 0.28);
+ 
+  /* ---------- Layout ---------- */
+  --container-page: 76rem; /* card + header + footer share this width */
+  --breakpoint-xs: 30rem; /* extra stop below Tailwind's `sm` */
+ 
+  /* ---------- Motion ---------- */
+  --animate-toast-in: toast-in 220ms ease-out;
+ 
+  @keyframes toast-in {
+    from {
+      opacity: 0;
+      transform: translateX(0.75rem);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+}
+ 
+@layer base {
+  body {
+    min-height: 100dvh;
+    font-family: var(--font-sans);
+    font-size: 0.875rem;
+    line-height: 1.45;
+    color: var(--color-body);
+    background-color: var(--color-canvas);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+ 
+  #root {
+    min-height: 100dvh;
+  }
+ 
+    /*
+   * Folded-paper backdrop from the design, used only by the OTP and
+   * Application Submitted screens. The image is served from
+   * public/images; until it is added these pages keep the plain sky blue.
+   */
+  body:has(.image-canvas) {
+    background: var(--color-canvas) url('./assets/images/Background.png') center / cover
+      no-repeat;
+  }
+
+  
+  h1,
+  h2,
+  h3,
+  h4 {
+    text-wrap: balance;
+  }
+ 
+  p {
+    text-wrap: pretty;
+  }
+ 
+  :focus-visible {
+    outline: 2px solid var(--color-focus);
+    outline-offset: 2px;
+    border-radius: var(--radius-field);
+  }
+ 
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
