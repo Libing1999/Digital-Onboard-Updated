@@ -13,6 +13,8 @@ export const paths = {
   /** The code texted once the email code has been accepted. */
   otp: '/otp',
   identityVerification: '/identity-verification',
+  /** The live face check (UAEKYC), before EID Details. Applicant journeys only. */
+  faceVerification: '/face-verification',
   eidDetails: '/eid-details',
   /** Individual journey only. */
   financialDetails: '/financial-details',

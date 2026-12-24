@@ -105,6 +105,13 @@ export type {
 } from './financialDetails';
 export type { EidDetailsErrors, EidDetailsForm } from './eidDetails';
 export type {
+  StartFaceVerificationResponse,
+  UaeKycJourneyConfig,
+  UaeKycJourneyResult,
+  UaeKycSdk,
+  UaeKycStatusCodes,
+} from './faceVerification';
+export type {
   AdditionalDetailsErrors,
   AdditionalDetailsForm,
   CardDetailsErrors,

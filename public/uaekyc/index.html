@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>UAE KYC SDK - Journey Selection</title>
+  <link rel="stylesheet" href="/styles/main.css">
+  <link rel="stylesheet" href="/styles/components.css">
+  <link rel="stylesheet" href="/styles/theme.css">
+  <link rel="stylesheet" href="/styles/responsive.css">
+  <style>
+    /* Journey Selection Specific Styles */
+    .hero-section {
+      text-align: center;
+      padding: 60px 20px 40px;
+      background: linear-gradient(135deg, rgba(207, 177, 108, 0.1) 0%, rgba(207, 177, 108, 0.05) 100%);
+      border-radius: var(--border-radius);
+      margin-bottom: 40px;
+    }
+
+    .hero-title {
+      font-size: 36px;
+      font-weight: 700;
+      color: var(--body-text);
+      margin: 0 0 16px 0;
+    }
+
+    .hero-subtitle {
+      font-size: 18px;
+      color: var(--body-text-muted);
+      max-width: 600px;
+      margin: 0 auto 24px;
+      line-height: 1.6;
+    }
+
+    .hero-features {
+      display: flex;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-top: 32px;
+    }
+
+    .hero-feature {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--body-text);
+      font-size: 14px;
+    }
+
+    .hero-feature-icon {
+      color: var(--primary-color);
+      font-size: 18px;
+    }
+
+    .journey-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 24px;
+      margin-bottom: 40px;
+    }
+
+    .journey-card {
+      background: var(--body-bg);
+      border: 2px solid var(--border-color);
+      border-radius: var(--border-radius);
+      padding: 24px;
+      transition: all 0.3s ease;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .journey-card:hover {
+      border-color: var(--primary-color);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+      transform: translateY(-4px);
+    }
+
+    .journey-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 16px;
+    }
+
+    .journey-card-title {
+      font-size: 20px;
+      font-weight: 600;
+      color: var(--body-text);
+      margin: 0;
+    }
+
+    .journey-card-badge {
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .journey-card-badge.onboarding {
+      background: rgba(76, 175, 80, 0.1);
+      color: #4CAF50;
+    }
+
+    .journey-card-badge.rekyc {
+      background: rgba(33, 150, 243, 0.1);
+      color: #2196F3;
+    }
+
+    .journey-card-badge.authorise {
+      background: rgba(255, 152, 0, 0.1);
+      color: #FF9800;
+    }
+
+    .journey-card-badge.one-to-many {
+      background: rgba(156, 39, 176, 0.1);
+      color: #9C27B0;
+    }
+
+    .journey-card-description {
+      color: var(--body-text-muted);
+      font-size: 14px;
+      line-height: 1.6;
+      margin-bottom: 20px;
+      min-height: 60px;
+    }
+
+    .journey-card-features {
+      margin-bottom: 20px;
+      padding-left: 0;
+      list-style: none;
+    }
+
+    .journey-card-features li {
+      padding: 6px 0 6px 24px;
+      font-size: 13px;
+      color: var(--body-text);
+      position: relative;
+    }
+
+    .journey-card-features li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      color: var(--primary-color);
+      font-weight: 700;
+    }
+
+    .journey-card-button {
+      width: 100%;
+      padding: 12px;
+      background: var(--primary-color);
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      margin-top: auto;
+    }
+
+    .journey-card-button:hover {
+      background: var(--primary-color-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    .journey-card-button:active {
+      transform: translateY(0);
+    }
+
+    .info-section {
+      background: rgba(207, 177, 108, 0.05);
+      border-left: 4px solid var(--primary-color);
+      padding: 20px 24px;
+      border-radius: 8px;
+      margin-bottom: 40px;
+    }
+
+    .info-section-title {
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--body-text);
+      margin: 0 0 12px 0;
+    }
+
+    .info-section-content {
+      font-size: 14px;
+      color: var(--body-text-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    .info-section-content code {
+      background: rgba(0, 0, 0, 0.05);
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    /* Dark mode overrides */
+    [data-theme="dark"] .hero-section {
+      background: linear-gradient(135deg, rgba(207, 177, 108, 0.05) 0%, rgba(207, 177, 108, 0.02) 100%);
+    }
+
+    [data-theme="dark"] .journey-card {
+      background: var(--background-dark);
+      border-color: var(--border-dark);
+    }
+
+    [data-theme="dark"] .info-section {
+      background: rgba(207, 177, 108, 0.03);
+    }
+
+    [data-theme="dark"] .info-section-content code {
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-title {
+        font-size: 28px;
+      }
+
+      .hero-subtitle {
+        font-size: 16px;
+      }
+
+      .journey-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      .journey-card {
+        padding: 20px;
+      }
+
+      .journey-card-title {
+        font-size: 18px;
+      }
+
+      .hero-features {
+        gap: 16px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Main Container -->
+  <div class="container">
+    <!-- Shared Header -->
+    <div id="shared-header"></div>
+    <!-- Hero Section -->
+    <div class="hero-section">
+      <h1 class="hero-title">UAE KYC SDK Demo Portal</h1>
+      <p class="hero-subtitle">
+        Create journey tokens, configure SDK options, and launch live demos.
+      </p>
+    </div>
+
+    <!-- Info Section -->
+    <div class="info-section">
+      <h3 class="info-section-title">🚀 Getting Started</h3>
+      <p class="info-section-content">
+        Select a journey type below to begin. Each journey page allows you to configure API settings,
+        customize SDK options, create journey tokens, and test the SDK in real-time.
+      </p>
+    </div>
+
+    <!-- Journey Grid -->
+    <div class="journey-grid">
+      <!-- Onboarding Journey -->
+      <div class="journey-card" onclick="window.location.href='/journeys/onboarding.html'">
+        <div class="journey-card-header">
+          <h3 class="journey-card-title">Onboarding</h3>
+          <span class="journey-card-badge onboarding">ONBOARDING</span>
+        </div>
+        <p class="journey-card-description">
+          Complete identity verification flow for new users. Captures documents, performs liveness checks,
+          and validates user identity.
+        </p>
+        <ul class="journey-card-features">
+          <li>Document capture (Emirates ID, Passport, GCC ID)</li>
+          <li>Active liveness detection with gestures</li>
+          <li>Verification configuration options</li>
+        </ul>
+        <button class="journey-card-button">Launch Onboarding Journey →</button>
+      </div>
+
+      <!-- Re-KYC Journey -->
+      <div class="journey-card" onclick="window.location.href='/journeys/rekyc.html'">
+        <div class="journey-card-header">
+          <h3 class="journey-card-title">Re-KYC</h3>
+          <span class="journey-card-badge rekyc">REKYC</span>
+        </div>
+        <p class="journey-card-description">
+          Update and reverify existing customer information. Optional identifier and document requirements
+          for flexible verification.
+        </p>
+        <ul class="journey-card-features">
+          <li>Optional identifier provision</li>
+          <li>Optional document capture</li>
+          <li>Liveness check with gestures</li>
+          <li>Flexible verification options</li>
+        </ul>
+        <button class="journey-card-button">Launch Re-KYC Journey →</button>
+      </div>
+
+      <!-- Authorise Journey -->
+      <div class="journey-card" onclick="window.location.href='/journeys/authorise.html'">
+        <div class="journey-card-header">
+          <h3 class="journey-card-title">Authorise</h3>
+          <span class="journey-card-badge authorise">AUTHORISE</span>
+        </div>
+        <p class="journey-card-description">
+          Authenticate existing users by verifying their identity. Requires identifier, no document
+          capture needed.
+        </p>
+        <ul class="journey-card-features">
+          <li>Identifier required (Emirates ID/Passport/GCC ID)</li>
+          <li>No document capture</li>
+          <li>Face verification only</li>
+          <li>Quick authentication flow</li>
+        </ul>
+        <button class="journey-card-button">Launch Authorise Journey →</button>
+      </div>
+
+      <!-- One-to-Many Journey -->
+      <div class="journey-card" onclick="window.location.href='/journeys/one-to-many.html'">
+        <div class="journey-card-header">
+          <h3 class="journey-card-title">One-to-Many</h3>
+          <span class="journey-card-badge one-to-many">ONE-TO-MANY</span>
+        </div>
+        <p class="journey-card-description">
+          Authenticate existing users like Authorise, but without requiring an identifier. System
+          automatically identifies users by matching face against stored identities.
+        </p>
+        <ul class="journey-card-features">
+          <li>No identifier required - system figures it out</li>
+          <li>Automatic identity matching from face</li>
+          <li>No document capture</li>
+          <li>Face verification only</li>
+        </ul>
+        <button class="journey-card-button">Launch One-to-Many Journey →</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script type="module">
+    import {loadComponent} from '/scripts/component-loader.js';
+    import {preloadInBackground} from '/scripts/sdk-loader-SDK_LOADER_HASH.js';
+
+    // Load shared header
+    async function init() {
+      try {
+        await loadComponent('header', document.getElementById('shared-header'), {
+          basePath: '/shared'
+        });
+      } catch (error) {
+        console.error('Error loading header:', error);
+      }
+    }
+
+    init();
+
+    // Start preloading SDK in background (also sets version in header)
+    preloadInBackground();
+  </script>
+
+  <!-- Theme Manager -->
+  <script type="module" src="/scripts/theme-manager.js"></script>
+</body>
+
+</html>
