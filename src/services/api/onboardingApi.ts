@@ -74,6 +74,7 @@ import type {
   ResumeApplicationResponse,
   StartApplicationPayload,
   StartApplicationResponse,
+  StartFaceVerificationResponse,
   VerifyEmailOtpResponse,
   VerifyJourneyOtpPayload,
   VerifyMobileOtpResponse,
@@ -183,6 +184,8 @@ export const AUTHORIZER_CAPTURE_FUNDING_ENDPOINT = '/authorizer/capture-funding'
 export const AUTHORIZER_REVIEW_ENDPOINT = '/authorizer/review';
 /** The authoriser's confirm on the review; it takes no body. */
 export const AUTHORIZER_CONFIRM_ENDPOINT = '/authorizer/confirm';
+/** Full URL: {VITE_API_BASE_URL}/applications/face-verification/start */
+export const FACE_VERIFICATION_START_ENDPOINT = '/applications/face-verification/start';
 
 /**
  * The text to show for a `FAILED` reply. The service puts its wording in
@@ -987,3 +990,11 @@ export const captureDeclaration = async (
     isCorporateJourney() ? SUBMIT_CORPORATE_ENDPOINT : CAPTURE_DECLARATION_ENDPOINT,
     payload,
   );
+
+/**
+ * A fresh, single-use UAEKYC journey token for the SDK, valid for 10 minutes.
+ * No body: the service finds the application from the bearer token, and turns
+ * the call down once the attempt limit is reached.
+ */
+export const startFaceVerification = async (): Promise<StartFaceVerificationResponse> =>
+  postEmpty<StartFaceVerificationResponse>(FACE_VERIFICATION_START_ENDPOINT);

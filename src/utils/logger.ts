@@ -21,3 +21,18 @@ export const logApiError = (url: string, error: unknown): void => {
   console.error(error);
   console.groupEnd();
 };
+
+/**
+ * The UAEKYC SDK's result or failure, for debugging the face check. Its
+ * `message` is not shown to the applicant, so this is the only place to read
+ * it. Development only, like `logApiError`; no journey token is printed.
+ */
+export const logFaceVerification = (label: string, detail: unknown): void => {
+  if (!appConfig.isDevelopment) {
+    return;
+  }
+
+  console.groupCollapsed(`%c[UAEKYC] ${label}`, 'color:#005996;font-weight:600');
+  console.info(detail);
+  console.groupEnd();
+};

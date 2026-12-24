@@ -14,6 +14,7 @@ import { CompanyBusinessInformation } from '@/pages/CompanyBusinessInformation/C
 import { CompanyDetails } from '@/pages/CompanyDetails/CompanyDetails';
 import { UploadCompanyDocuments } from '@/pages/UploadCompanyDocuments/UploadCompanyDocuments';
 import { EidDetails } from '@/pages/EidDetails/EidDetails';
+import { FaceVerification } from '@/pages/FaceVerification/FaceVerification';
 import { FinancialDetails } from '@/pages/FinancialDetails/FinancialDetails';
 import { IdentityVerification } from '@/pages/IdentityVerification/IdentityVerification';
 import { Landing } from '@/pages/Landing/Landing';
@@ -289,14 +290,36 @@ export function App() {
 
           <Route
             path={paths.identityVerification}
-            element={<IdentityVerification onUploadDocuments={go(paths.eidDetails)} />}
+            element={
+              <IdentityVerification
+                onUploadDocuments={go(isAuthorizer ? paths.eidDetails : paths.faceVerification)}
+              />
+            }
+          />
+
+          {/*
+            The live face check, between the identity intro and EID Details.
+            The authoriser journey does not include it.
+          */}
+          <Route
+            path={paths.faceVerification}
+            element={
+              isAuthorizer ? (
+                <Navigate replace to={paths.eidDetails} />
+              ) : (
+                <FaceVerification
+                  onBack={go(paths.identityVerification)}
+                  onContinue={go(paths.eidDetails)}
+                />
+              )
+            }
           />
 
           <Route
             path={paths.eidDetails}
             element={
               <EidDetails
-                onBack={go(paths.identityVerification)}
+                onBack={go(isAuthorizer ? paths.identityVerification : paths.faceVerification)}
                 onContinue={go(isAuthorizer ? paths.companyDetails : afterEidDetails)}
               />
             }

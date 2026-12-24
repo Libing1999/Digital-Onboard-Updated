@@ -8,6 +8,15 @@ const read = (value: string | undefined, fallback: string): string => {
   return trimmed && trimmed.length > 0 ? trimmed : fallback;
 };
 
+/**
+ * A host without its scheme or trailing slash. The UAEKYC SDK puts `https://`
+ * in front itself, so a full URL would become `https://https//...`.
+ */
+const readHost = (value: string | undefined): string =>
+  read(value, '')
+    .replace(/^https?:\/\//i, '')
+    .replace(/\/+$/, '');
+
 export const appConfig = {
   /**
    * True with `yarn dev`, false in a production build. Vite replaces this with
@@ -32,4 +41,22 @@ export const appConfig = {
   transactionTimeZone: read(import.meta.env.VITE_API_TIME_ZONE, 'GST'),
   /** The IANA name for the zone above, used to stamp `Transaction-Date-Time`. */
   transactionTimeZoneIana: read(import.meta.env.VITE_API_TIME_ZONE_IANA, 'Asia/Dubai'),
+
+  /* --- Face verification (UAEKYC Web SDK) --- */
+  /** The SDK's entry module, served from `public/uaekyc/`. */
+  uaekycSdkUrl: read(import.meta.env.VITE_UAEKYC_SDK_URL, '/uaekyc/index.js'),
+  /**
+   * The UAEKYC host the SDK calls from the browser, always over HTTPS. Needed
+   * for a real journey: left empty, the SDK calls this site's own host, where
+   * its handshake fails.
+   */
+  uaekycApiDomain: readHost(import.meta.env.VITE_UAEKYC_API_DOMAIN),
+  /**
+   * Development only: Start skips the `/start` API and gives the SDK a dummy
+   * token, and when the SDK stops (it cannot pass its handshake with a dummy
+   * token) the portal opens the camera itself to show the capture screen. Off
+   * unless `VITE_UAEKYC_DEMO_MODE="true"`; always off in a production build.
+   */
+  uaekycDemoMode:
+    import.meta.env.DEV && read(import.meta.env.VITE_UAEKYC_DEMO_MODE, 'false') === 'true',
 } as const;
